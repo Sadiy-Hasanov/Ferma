@@ -1,0 +1,27 @@
+FERMA O'YINI
+
+1) pip install flask
+2) python app.py
+3) Brauzerda oching: http://127.0.0.1:5000
+
+app.py                 server: tanga, ekin, vaqt qoidalari
+templates/index.html   sahifa
+static/style.css       bezak
+static/dunyo.js        osmon, uy, daraxt, tovuq, mashina
+static/ekinlar.js      ekinlar ko'rinishi va o'sishi
+static/fermer.js       fermer va uning harakatlari
+static/joylar.js       hovuz, tegirmon, ombor, tovuqxona, molxona, qulflar, uyqu
+static/animatsiya.js   baliq ovi, tegirmon, aravacha, divan, tovuqlar, bog‘
+static/yangiliklar.js  devor va darvoza, uyqu, hosil va tuxum tashish, sotuv, ishchi
+static/oila.js         so‘ri, oila, otxona, xashak mashinasi, devor
+static/traktor.js      sotib olinadigan dala va traktor
+static/qurish.js       binolarni o‘zingiz joylash
+static/qoshimcha.js   yangi ekinlar, qo‘ylar, jo‘jalar, +100 tanga
+static/ovoz/          ot, sigir, qo‘y ovozlari (CC0)
+static/oyin.js         tugmalar, kamera, ovoz, asosiy sikl
+static/three.min.js    3D kutubxona Three.js r128 (MIT litsenziya)
+
+Boshidan boshlash: serverni to'xtating va saqlash.json faylini o'chiring.
+
+Uylarni ko‘chirish: 🏗️ Qurish → ✋ Ko‘chirish → uyni bosing → yangi joyni bosing (bepul).
+Ko‘rinishni surish: ikki barmoq (kompyuterda sichqonchaning o‘ng tugmasi).

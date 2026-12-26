@@ -1,0 +1,116 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #9fd0ee; color: #3b2a1a;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+#sahna { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+button:focus-visible { outline: 3px solid #1f6fd1; outline-offset: 2px; }
+
+/* Yuqori panel */
+header { position: fixed; top: 12px; left: 12px; right: 12px; display: flex; gap: 8px; pointer-events: none; }
+.panel { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px;
+  background: #fff6e0; box-shadow: 0 3px 0 #b98a4e, 0 6px 14px #0003; font-size: 18px; }
+.tanga { width: 22px; height: 22px; border-radius: 50%; background: #ffc928; border: 3px solid #d9930a; }
+.daraja { font-size: 15px; white-space: nowrap; }
+.chiziq { width: 80px; height: 10px; border-radius: 5px; background: #dcc59c; overflow: hidden; }
+.chiziq i { display: block; height: 100%; width: 0; background: #4c9a2a; transition: width .5s; }
+#ovoz { margin-left: auto; pointer-events: auto; }
+
+/* Pastki panel */
+footer { position: fixed; left: 0; right: 0; bottom: 14px; padding: 0 10px; display: flex; gap: 8px;
+  justify-content: center; align-items: stretch; pointer-events: none; }
+footer button { pointer-events: auto; }
+#urug { display: flex; gap: 6px; min-width: 0; }
+.karta { width: 88px; min-width: 0; padding: 8px 4px; border-radius: 12px; background: #fff6e0; font-size: 12px;
+  box-shadow: 0 3px 0 #b98a4e, 0 6px 14px #0003; transition: transform .15s; }
+.karta span { display: block; font-size: 28px; line-height: 1.15; }
+.karta b { display: block; overflow: hidden; text-overflow: ellipsis; }
+.karta.tanlangan { transform: translateY(-8px); background: #ffe08a; }
+.karta:disabled { cursor: default; color: #7a6a55; background: #e2d8c4; }
+.karta:disabled span { filter: grayscale(1); opacity: .55; }
+#sot { padding: 0 16px; border-radius: 12px; background: #3f8a24; color: #fff; font-weight: bold; box-shadow: 0 3px 0 #255a12, 0 6px 14px #0003; }
+#sot:disabled { background: #71806a; box-shadow: 0 3px 0 #4d5848; cursor: default; }
+
+/* Dala ustidagi belgilar */
+#belgilar { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.belgi { position: absolute; left: 0; top: 0; will-change: transform; }
+.belgi div { transform: translate(-50%, -100%); }
+.belgi .suv, .belgi .tayyor { font-size: 22px; animation: sakra 1s infinite alternate ease-in-out; }
+.belgi .osish { width: 38px; height: 8px; border-radius: 4px; background: #0006; border: 1px solid #fff9; overflow: hidden; }
+.belgi .osish i { display: block; height: 100%; background: #8fdc4a; }
+@keyframes sakra { to { transform: translate(-50%, -125%); } }
+.uchuvchi { position: absolute; font-weight: bold; font-size: 20px; color: #fff; text-shadow: 0 2px 4px #000a; animation: uch 1.3s forwards; }
+@keyframes uch { to { margin-top: -70px; opacity: 0; } }
+
+#xabar { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); max-width: 92vw; padding: 10px 16px; border-radius: 12px;
+  background: #2f2416e0; color: #fff; text-align: center; opacity: 0; transition: opacity .3s; pointer-events: none; }
+#xabar.korin { opacity: 1; }
+
+@media (max-width: 560px) {
+  .karta { width: 62px; font-size: 10px; }
+  .karta span { font-size: 24px; }
+  footer { gap: 6px; padding: 0 6px; }
+  #urug { gap: 4px; }
+  #sot { padding: 0 9px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .belgi div, .karta { animation: none !important; transition: none; } }
+
+/* Ferma joylari */
+#joylar { position: fixed; right: 10px; top: 68px; display: flex; flex-direction: column; gap: 8px; }
+#joylar button { width: 54px; height: 54px; border-radius: 12px; background: #fff6e0; box-shadow: 0 3px 0 #b98a4e; font-size: 24px; line-height: 1; }
+#joylar small { display: block; font-size: 10px; }
+#joylar .qulf { opacity: .55; filter: grayscale(1); }
+#oyna { position: fixed; left: 10px; right: 74px; top: 68px; max-width: 360px; max-height: 60vh; overflow: auto; margin-left: auto; padding: 12px; border-radius: 14px; background: #fff6e0; box-shadow: 0 8px 24px #0006; }
+#oyna h2 { margin: 0 0 8px; font-size: 18px; }
+#oyna p { margin: 6px 0; font-size: 14px; }
+#oyna button { display: block; width: 100%; margin-top: 6px; padding: 10px; border-radius: 10px; background: #ffe08a; text-align: left; }
+#oyna button:disabled { background: #e2d8c4; color: #7a6a55; }
+#uxla { position: fixed; left: 50%; bottom: 130px; transform: translateX(-50%); padding: 12px 20px; border-radius: 12px; background: #34427a; color: #fff; white-space: nowrap; }
+#parda { position: fixed; inset: 0; display: grid; place-items: center; background: #0a1030; color: #fff; font-size: 30px; opacity: 0; pointer-events: none; transition: opacity 1s; z-index: 5; }
+#parda.yopiq { opacity: 1; pointer-events: auto; }
+[hidden] { display: none !important; }
+#belgilar.xona .belgi { display: none; }
+body.uyqu footer, body.uyqu #joylar { visibility: hidden; }
+#sori { position: fixed; left: 0; top: 0; padding: 8px 10px; border-radius: 20px; background: #fff6e0; font-size: 18px; white-space: nowrap; }
+#sori.abed { background: #ffd54a; box-shadow: 0 0 14px #ffd54a; }
+body.uyqu #sori { visibility: hidden; }
+#qurish { position: fixed; left: 10px; top: 130px; width: 170px; max-height: 55vh; overflow: auto; padding: 8px; border-radius: 14px; background: #fff6e0; box-shadow: 0 8px 24px #0006; }
+#qurish button { display: block; width: 100%; margin-top: 5px; padding: 8px; border-radius: 9px; background: #ffe08a; text-align: left; }
+#qurish button.tanlov { outline: 3px solid #2f7a30; }
+
+/* Urug‘lar ko‘p: yon tomonga suriladi */
+#urug { overflow-x: auto; pointer-events: auto; padding: 10px 2px 6px; scrollbar-width: thin; }
+.karta { flex: 0 0 auto; }
+footer { bottom: 6px; }
+#toxtat { position: fixed; left: 50%; bottom: 135px; transform: translateX(-50%); padding: 12px 20px; border-radius: 12px; background: #b3362a; color: #fff; font-weight: bold; white-space: nowrap; }
+
+/* Telefon ekrani: faqat kerakli tugmalar, qolgani yig‘ilgan */
+#menyu, #urugTugma { display: none; }
+#oyna { z-index: 3; }
+@media (max-width: 700px), (max-height: 520px) {
+  header { top: 8px; left: 8px; right: 8px; gap: 6px; }
+  .panel { height: 36px; padding: 0 9px; font-size: 15px; gap: 6px; }
+  .daraja { font-size: 12px; } .chiziq { width: 46px; }
+  .tanga { width: 17px; height: 17px; }
+  #menyu { display: block; position: fixed; right: 8px; top: 52px; width: 42px; height: 42px; border-radius: 11px; background: #fff6e0; box-shadow: 0 3px 0 #b98a4e; font-size: 20px; }
+  #joylar { display: none; top: 100px; right: 8px; grid-template-columns: repeat(2, 48px); gap: 6px; z-index: 3; }
+  body.menyuOchiq #joylar { display: grid; }
+  #joylar button { width: 48px; height: 44px; font-size: 19px; }
+  #joylar small { font-size: 9px; }
+  #oyna { left: 8px; right: 8px; top: auto; bottom: 62px; max-width: none; max-height: 42vh; }
+  footer { bottom: 8px; justify-content: space-between; padding: 0 8px; }
+  #urugTugma, #sot { display: block; height: 44px; padding: 0 12px; border-radius: 11px; font-size: 13px; font-weight: bold; }
+  #urugTugma { background: #ffe08a; box-shadow: 0 3px 0 #b98a4e; pointer-events: auto; }
+  #urugTugma span { font-size: 20px; margin-right: 4px; vertical-align: middle; }
+  #urug { display: none; position: fixed; left: 6px; right: 6px; bottom: 58px; }
+  body.urugOchiq #urug { display: flex; }
+  .karta { width: 60px; padding: 5px 2px; font-size: 10px; }
+  .karta span { font-size: 20px; }
+  #qurish { left: 6px; right: 6px; top: auto; bottom: 6px; width: auto; max-height: none; display: flex; gap: 5px; overflow-x: auto; align-items: center; }
+  #qurish b { display: none; }
+  #qurish button { flex: 0 0 auto; width: auto; margin: 0; font-size: 12px; white-space: nowrap; }
+  body.qurish footer { display: none; }
+  .belgi div[style] { font-size: 16px !important; }
+  #sori { padding: 5px 7px; font-size: 14px; }
+  #xabar { top: 100px; font-size: 13px; width: max-content; max-width: 80vw; }
+  #uxla, #toxtat { bottom: 66px; font-size: 13px; padding: 9px 14px; }
+}
